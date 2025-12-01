@@ -2,42 +2,48 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'services/movie_service_her.dart';
+import 'pages/home_page_al.dart';
 
 import 'pages/login_her.dart';
 import 'pages/register_her.dart';
 import 'pages/profile_her.dart';
 import 'pages/home_her.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  await testMovies();
-
-  runApp(const CineBooking());
+  runApp(const CineBookingal());
 }
 
+/// Test apakah backend berhasil fetch movie
 Future<void> testMovies() async {
   final movies = await MovieServiceHer().getAllMovies();
-  print("Jumlah film: ${movies.length}");
+  print("Jumlah film Firebase: ${movies.length}");
 }
 
-class CineBooking extends StatelessWidget {
-  const CineBooking({super.key});
+class CineBookingal extends StatelessWidget {
+  const CineBookingal({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'CineBooking',
       debugShowCheckedModeBanner: false,
-      initialRoute: "/login",
-      home: Scaffold(
-        body: Center(
-          child: Text(
-            "Firebase Backend Ready (Her)",
-            style: TextStyle(fontSize: 20),
-          ),
-        ),
-      ),
+      title: 'CineBooking',
+
+      // Gunakan initialRoute → halaman pertama adalah Login
+      initialRoute: '/login',
+
+      // Daftar route
+      routes: {
+        '/login': (context) => const LoginPageHer(),
+        '/register': (context) => const RegisterPageHer(),
+        '/homeHer': (context) => const HomeHer(),
+        '/profile': (context) => const ProfileHer(),
+
+        // halaman punya Husnul
+        '/homeAl': (context) => HomePageal(),
+      },
     );
   }
 }
