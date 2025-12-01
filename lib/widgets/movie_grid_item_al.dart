@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import '../models/movie_model_al.dart';
+import '../models/movie_model_her.dart';
 
 class MovieGridItemal extends StatelessWidget {
+  final MovieModelHer movie;
 
-  final MovieModelal movie;
-
-  const MovieGridItemal({super.key, required this.movie});
+  const MovieGridItemal({
+    super.key,
+    required this.movie,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,15 +16,18 @@ class MovieGridItemal extends StatelessWidget {
 
       children: [
 
-        Hero(
-          tag: movie.movieId,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Image.network(
-              movie.posterUrl,
-              height: 180,
-              width: double.infinity,
-              fit: BoxFit.cover,
+        Expanded(
+          child: Hero(
+            tag: movie.movieId,
+
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+
+              child: Image.network(
+                movie.posterUrl,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ),
@@ -33,17 +38,28 @@ class MovieGridItemal extends StatelessWidget {
           movie.title,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontWeight: FontWeight.bold),
+
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 14,
+          ),
         ),
 
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('⭐ ${movie.rating}'),
-            Text('${movie.duration} m'),
-          ],
-        )
+        const SizedBox(height: 3),
 
+        Row(
+          children: [
+
+            const Icon(Icons.star, size: 14, color: Colors.orange),
+
+            const SizedBox(width: 3),
+
+            Text(
+              movie.rating.toString(),
+              style: const TextStyle(fontSize: 12),
+            ),
+          ],
+        ),
       ],
     );
   }
