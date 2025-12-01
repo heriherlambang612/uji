@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "730451286982",
+    "project_id": "cinebooking-6934e",
+    "storage_bucket": "cinebooking-6934e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:730451286982:android:9ec6e4ae7599c195ba70c7",
+        "android_client_info": {
+          "package_name": "com.cinebooking.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCuroK4az8Gys3S7yTM1UsRMPIzYxv3VGM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:730451286982:android:8bcd69042955f574ba70c7",
+        "android_client_info": {
+          "package_name": "com.example.cinebooking"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCuroK4az8Gys3S7yTM1UsRMPIzYxv3VGM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
